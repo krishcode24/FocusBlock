@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FocusBlock: study timer and planner</title>
+<meta name="claude:search" content="A study timer and planner demonstrating mobile event handling: add subjects with validation, start a countdown, swipe to complete, delete or change the timer length, edit details on a second screen.">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<section id="home">
+  <div class="row"><h1>FocusBlock</h1><label>Dark mode <input type="checkbox" id="theme"></label></div>
+  <div id="timer"><div id="face"><div id="time"></div><div id="subject" class="msg"></div></div></div>
+  <div class="row center"><button id="toggle">Start</button><button id="reset">Reset</button></div>
+  <p class="msg">Swipe the circle to change the length by 5 minutes.</p>
+  <form id="addForm" novalidate>
+    <div class="row"><input type="text" id="newItem" maxlength="40" autocomplete="off" aria-label="New study task" placeholder="New study task"><button>Add</button></div>
+    <div class="msg" id="hint" aria-live="polite"></div>
+  </form>
+  <div class="msg" id="count"></div>
+  <ul id="list"></ul>
+  <p class="msg">Tap a task for details. Swipe right to complete, left to delete.</p>
+</section>
+<section id="detail" hidden>
+  <button id="back">Back to planner</button>
+  <h1>Task details</h1>
+  <p class="msg" id="passed"></p>
+  <form id="editForm" novalidate>
+    <label>Task <input type="text" id="title" maxlength="40"></label>
+    <div class="msg bad-text" id="titleHint"></div>
+    <label>Notes <textarea id="notes" rows="3"></textarea></label>
+    <label>Completed <input type="checkbox" id="done"></label>
+    <div class="row"><button type="button" id="study">Study this</button><button>Save changes</button></div>
+  </form>
+</section>
+</main>
+<aside><div>
+  <p id="toast" role="status"></p>
+  <button id="undo" hidden>Undo delete</button>
+</div></aside>
+<script src="script.js"></script>
+</body>
+</html>
